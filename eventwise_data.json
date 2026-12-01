@@ -11,5 +11,31 @@
         }
     ],
     "tasks": [],
-    "expenses": []
+    "expenses": [
+        {
+            "name": "Catering",
+            "amount": 450.0,
+            "event": "Birthday party"
+        },
+        {
+            "name": "Decorations",
+            "amount": 175.0,
+            "event": "Birthday Party"
+        },
+        {
+            "name": "Flowers",
+            "amount": 125.0,
+            "event": "Birthday Party"
+        },
+        {
+            "name": "Cake",
+            "amount": 100.0,
+            "event": "Birthday Party"
+        },
+        {
+            "name": "Drinks",
+            "amount": 75.0,
+            "event": "Birthday Party"
+        }
+    ]
 }

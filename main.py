@@ -38,7 +38,7 @@ class EventWise:
         self.root = root
         self.root.title("EventWise ✨")
         self.root.geometry("1250x820")
-        self.root.minsize(1050, 700)
+        self.root.minsize(900, 600)
         self.root.configure(bg=BG)
 
         self.events = []
@@ -86,6 +86,8 @@ class EventWise:
     # ======================================================
 
     def create_layout(self):
+
+        # SIDEBAR
 
         self.sidebar = tk.Frame(
             self.root,
@@ -164,6 +166,8 @@ class EventWise:
             font=(FONT_BODY, 8)
         ).pack(side="bottom", pady=25)
 
+        # MAIN CONTENT AREA
+
         self.main_area = tk.Frame(
             self.root,
             bg=BG
@@ -174,16 +178,175 @@ class EventWise:
             expand=True
         )
 
-        self.page_container = tk.Frame(
+        # SCROLLABLE CANVAS
+
+        self.canvas = tk.Canvas(
             self.main_area,
+            bg=BG,
+            highlightthickness=0,
+            borderwidth=0
+        )
+
+        self.canvas.pack(
+            side="left",
+            fill="both",
+            expand=True
+        )
+
+        # VERTICAL SCROLLBAR
+
+        self.scrollbar = tk.Scrollbar(
+            self.main_area,
+            orient="vertical",
+            command=self.canvas.yview
+        )
+
+        self.scrollbar.pack(
+            side="right",
+            fill="y"
+        )
+
+        self.canvas.configure(
+            yscrollcommand=self.scrollbar.set
+        )
+
+        # FRAME INSIDE CANVAS
+
+        self.scrollable_frame = tk.Frame(
+            self.canvas,
             bg=BG
         )
+
+        self.canvas_window = self.canvas.create_window(
+            (0, 0),
+            window=self.scrollable_frame,
+            anchor="nw"
+        )
+
+       
+        # UPDATE SCROLL REGION WHEN CONTENT CHANGES
+
+        self.scrollable_frame.bind(
+            "<Configure>",
+            self.update_scroll_region
+        )
+
+        # KEEP CONTENT THE SAME WIDTH AS THE CANVAS
+
+        self.canvas.bind(
+            "<Configure>",
+            self.resize_scrollable_frame
+        )
+
+        # MAC TRACKPAD AND MOUSE WHEEL SUPPORT
+
+        self.canvas.bind_all(
+            "<MouseWheel>",
+            self._on_mousewheel
+        )
+
+        # LINUX MOUSE WHEEL SUPPORT
+
+        self.canvas.bind_all(
+            "<Button-4>",
+            self._on_mousewheel
+        )
+
+        self.canvas.bind_all(
+            "<Button-5>",
+            self._on_mousewheel
+        )
+
+        # KEYBOARD ARROW SCROLLING
+
+        self.canvas.bind_all(
+            "<Down>",
+            self._on_arrow_scroll
+        )
+
+        self.canvas.bind_all(
+            "<Up>",
+            self._on_arrow_scroll
+        )
+
+        # PAGE CONTENT
+
+        self.page_container = tk.Frame(
+            self.scrollable_frame,
+            bg=BG
+        )
+
         self.page_container.pack(
             fill="both",
             expand=True,
             padx=35,
             pady=25
         )
+
+    
+    # ======================================================
+    # SCROLLING FUNCTIONS
+    # ======================================================
+
+    def update_scroll_region(self, event=None):
+        self.canvas.configure(
+            scrollregion=self.canvas.bbox("all")
+        )
+
+    def resize_scrollable_frame(self, event):
+        self.canvas.itemconfigure(
+            self.canvas_window,
+            width=event.width
+        )
+
+    def _on_mousewheel(self, event):
+
+        if getattr(event, "num", None) == 4:
+            direction = -1
+
+        elif getattr(event, "num", None) == 5:
+            direction = 1
+
+        else:
+            delta = getattr(event, "delta", 0)
+
+            if delta == 0:
+                return
+
+            direction = -1 if delta > 0 else 1
+
+        self.canvas.yview_scroll(direction, "units")
+
+        return "break"
+
+    def _on_arrow_scroll(self, event):
+
+        # Don't interfere with typing in text fields
+
+        widget_class = event.widget.winfo_class()
+
+        if widget_class in (
+            "Entry",
+            "Text",
+            "TEntry",
+            "TCombobox",
+            "Spinbox"
+        ):
+            return
+
+        if event.keysym == "Down":
+            self.canvas.yview_scroll(1, "units")
+
+        elif event.keysym == "Up":
+            self.canvas.yview_scroll(-1, "units")
+
+        return "break"
+
+    
+
+    # ======================================================
+    # NAVIGATION
+    # ======================================================
 
     def create_nav_button(self, page, symbol):
 
@@ -224,8 +387,10 @@ class EventWise:
 
         if page == self.current_page:
             button.configure(bg=WHITE, fg=PURPLE)
+
         elif hovering:
             button.configure(bg="#E8DDF8", fg=PURPLE)
+
         else:
             button.configure(bg="#F0E9FC", fg=TEXT)
 
@@ -234,6 +399,7 @@ class EventWise:
     # ======================================================
 
     def clear_page(self):
+
         for widget in self.page_container.winfo_children():
             widget.destroy()
 
@@ -324,14 +490,20 @@ class EventWise:
             font=(FONT_HEADING, 17, "bold")
         ).pack(anchor="w", padx=20, pady=(18, 12))
 
+    # ======================================================
+    # PAGE NAVIGATION
+    # ======================================================
+
     def show_page(self, page):
 
         self.current_page = page
         self.clear_page()
 
         for name, button in self.nav_buttons.items():
+
             if name == page:
                 button.configure(bg=WHITE, fg=PURPLE)
+
             else:
                 button.configure(bg="#F0E9FC", fg=TEXT)
 
@@ -344,6 +516,12 @@ class EventWise:
         }
 
         pages[page]()
+
+        # RESET SCROLL POSITION WHEN CHANGING PAGES
+
+        self.root.update_idletasks()
+        self.update_scroll_region()
+        self.canvas.yview_moveto(0)
 
     # ======================================================
     # DASHBOARD
@@ -363,11 +541,20 @@ class EventWise:
             bg="#EADFFC",
             height=125
         )
+
         banner.pack(fill="x", pady=(0, 22))
         banner.pack_propagate(False)
 
-        banner_text = tk.Frame(banner, bg="#EADFFC")
-        banner_text.pack(side="left", padx=25, pady=20)
+        banner_text = tk.Frame(
+            banner,
+            bg="#EADFFC"
+        )
+
+        banner_text.pack(
+            side="left",
+            padx=25,
+            pady=20
+        )
 
         tk.Label(
             banner_text,
@@ -419,11 +606,13 @@ class EventWise:
             self.page_container,
             bg=BG
         )
+
         stat_frame.pack(fill="x")
 
         for i, (symbol, label, value, color) in enumerate(stats):
 
             stat = self.card(stat_frame)
+
             stat.grid(
                 row=0,
                 column=i,
@@ -465,9 +654,15 @@ class EventWise:
             self.page_container,
             bg=BG
         )
-        lower.pack(fill="both", expand=True, pady=22)
+
+        lower.pack(
+            fill="both",
+            expand=True,
+            pady=22
+        )
 
         events_card = self.card(lower)
+
         events_card.pack(
             side="left",
             fill="both",
@@ -475,7 +670,10 @@ class EventWise:
             padx=(0, 10)
         )
 
-        self.section_title(events_card, "Upcoming Events ♡")
+        self.section_title(
+            events_card,
+            "Upcoming Events ♡"
+        )
 
         if self.events:
 
@@ -518,6 +716,7 @@ class EventWise:
             ).pack(anchor="w", padx=20, pady=10)
 
         tasks_card = self.card(lower)
+
         tasks_card.pack(
             side="right",
             fill="both",
@@ -525,7 +724,10 @@ class EventWise:
             padx=(10, 0)
         )
 
-        self.section_title(tasks_card, "Your To-Do List ✨")
+        self.section_title(
+            tasks_card,
+            "Your To-Do List ✨"
+        )
 
         if self.tasks:
 
@@ -574,10 +776,22 @@ class EventWise:
         main_card = self.card(self.page_container)
         main_card.pack(fill="both", expand=True)
 
-        self.section_title(main_card, "Tell us about your event")
+        self.section_title(
+            main_card,
+            "Tell us about your event"
+        )
 
-        form = tk.Frame(main_card, bg=WHITE)
-        form.pack(fill="both", expand=True, padx=25, pady=5)
+        form = tk.Frame(
+            main_card,
+            bg=WHITE
+        )
+
+        form.pack(
+            fill="both",
+            expand=True,
+            padx=25,
+            pady=5
+        )
 
         self.event_name = self.field(
             form,
@@ -729,9 +943,14 @@ class EventWise:
                 bg=color,
                 width=9
             )
+
             accent.pack(side="left", fill="y")
 
-            details = tk.Frame(event_card, bg=WHITE)
+            details = tk.Frame(
+                event_card,
+                bg=WHITE
+            )
+
             details.pack(
                 side="left",
                 fill="both",
@@ -818,7 +1037,11 @@ class EventWise:
 
         remaining = total_budget - total_expenses
 
-        summary = tk.Frame(self.page_container, bg=BG)
+        summary = tk.Frame(
+            self.page_container,
+            bg=BG
+        )
+
         summary.pack(fill="x")
 
         values = [
@@ -830,7 +1053,13 @@ class EventWise:
         for i, (title, value, color) in enumerate(values):
 
             box = self.card(summary)
-            box.grid(row=0, column=i, sticky="nsew", padx=6)
+
+            box.grid(
+                row=0,
+                column=i,
+                sticky="nsew",
+                padx=6
+            )
 
             summary.columnconfigure(i, weight=1)
 
@@ -879,7 +1108,12 @@ class EventWise:
             bg="#F0EAF7",
             highlightthickness=0
         )
-        progress.pack(fill="x", padx=20, pady=(5, 20))
+
+        progress.pack(
+            fill="x",
+            padx=20,
+            pady=(5, 20)
+        )
 
         progress.update_idletasks()
 
@@ -896,10 +1130,21 @@ class EventWise:
         add_card = self.card(self.page_container)
         add_card.pack(fill="x", pady=(0, 18))
 
-        self.section_title(add_card, "Add an Expense ♡")
+        self.section_title(
+            add_card,
+            "Add an Expense ♡"
+        )
 
-        form = tk.Frame(add_card, bg=WHITE)
-        form.pack(fill="x", padx=20, pady=(0, 20))
+        form = tk.Frame(
+            add_card,
+            bg=WHITE
+        )
+
+        form.pack(
+            fill="x",
+            padx=20,
+            pady=(0, 20)
+        )
 
         self.expense_name = self.field(
             form,
@@ -928,7 +1173,10 @@ class EventWise:
         history = self.card(self.page_container)
         history.pack(fill="both", expand=True)
 
-        self.section_title(history, "Expense History")
+        self.section_title(
+            history,
+            "Expense History"
+        )
 
         if self.expenses:
 
@@ -1012,10 +1260,21 @@ class EventWise:
         add_card = self.card(self.page_container)
         add_card.pack(fill="x", pady=(0, 18))
 
-        self.section_title(add_card, "Add a New Task")
+        self.section_title(
+            add_card,
+            "Add a New Task"
+        )
 
-        form = tk.Frame(add_card, bg=WHITE)
-        form.pack(fill="x", padx=20, pady=(0, 20))
+        form = tk.Frame(
+            add_card,
+            bg=WHITE
+        )
+
+        form.pack(
+            fill="x",
+            padx=20,
+            pady=(0, 20)
+        )
 
         self.task_name = self.field(
             form,
@@ -1042,7 +1301,10 @@ class EventWise:
         task_card = self.card(self.page_container)
         task_card.pack(fill="both", expand=True)
 
-        self.section_title(task_card, "Your To-Do List ♡")
+        self.section_title(
+            task_card,
+            "Your To-Do List ♡"
+        )
 
         if not self.tasks:
 
@@ -1064,7 +1326,12 @@ class EventWise:
                 highlightbackground="#F0EAF7",
                 highlightthickness=1
             )
-            row.pack(fill="x", padx=15, pady=5)
+
+            row.pack(
+                fill="x",
+                padx=15,
+                pady=5
+            )
 
             completed = tk.BooleanVar(
                 value=task.get("completed", False)
