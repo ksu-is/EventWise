@@ -854,6 +854,20 @@ class EventWise:
             )
             return
 
+        # VALIDATE EVENT DATE
+
+        if date:
+            try:
+                datetime.strptime(date, "%m/%d/%Y")
+
+            except ValueError:
+                messagebox.showwarning(
+                    "Invalid Date",
+                    "Please enter a valid date in MM/DD/YYYY format.\n\n"
+                    "Example: 06/20/2027"
+                )
+                return
+
         try:
             budget_value = self.parse_money(budget) if budget else 0
             if budget_value < 0:

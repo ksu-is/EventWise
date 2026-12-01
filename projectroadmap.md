@@ -55,6 +55,8 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Test task management
 - [ ] Test saving and retrieving event information after restarting the application
 - [ ] Continue fixing bugs and improving the interface
+- [x] Add event date validation
+- [x] Prevent invalid event dates from being saved
 
 ## Emerging Tasks
 - [ ] Add functionality to edit existing events
