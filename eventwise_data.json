@@ -1,0 +1,15 @@
+{
+    "events": [
+        {
+            "id": "20261130221348002872",
+            "name": "TEST Event: Spring Garden Birthday Brunch",
+            "date": "April 18, 2027",
+            "location": "Kennesaw, GA",
+            "type": "Birthday Party",
+            "budget": 1500.0,
+            "description": "A pastel garden-themed birthday brunch with catered food, floral decorations, music, and outdoor seating."
+        }
+    ],
+    "tasks": [],
+    "expenses": []
+}
