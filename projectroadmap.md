@@ -36,7 +36,8 @@ EventWise is a Python-based event management application designed to help users 
 ### Budget Management
 - [x] Develop an event budget tracker
 - [x] Add event budget input and tracking
-- [ ] Improve budget input formatting to support commas (example: 1,500)
+- [x] Allow budget inputs with commas and dollar signs
+- [x] Test budget calculations and expense tracking
 
 ### Task Management
 - [x] Add event task management features
