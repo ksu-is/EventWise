@@ -1,4 +1,3 @@
-
 # EventWise Project Roadmap
 
 ## Project Overview
@@ -12,27 +11,59 @@ EventWise is a Python-based event management application designed to help users 
 - [ ] Complete project research and evaluate existing applications
 
 ## Sprint 2 - Application Development
+
+### Initial Setup
 - [x] Create main Python application file (main.py)
 - [x] Set up initial Tkinter application window
 - [x] Test that the application launches successfully
-- [ ] Create and organize project roadmap
-- [ ] Design the main application dashboard
-- [ ] Add functionality to create new events
-- [ ] Add event details including date, time, and location
-- [ ] Implement JSON data storage
-- [ ] Add functionality to view saved events
-- [ ] Develop an event budget tracker
-- [ ] Add event task management features
-- [ ] Test application functionality
-- [ ] Fix bugs and improve the interface
+- [x] Create and organize project roadmap
+
+### Dashboard and Interface
+- [x] Design the main application dashboard
+- [x] Create pastel color theme (pink, lavender, baby blue, mint, and butter yellow)
+- [x] Create sidebar navigation
+- [x] Add five main navigation tabs
+- [x] Improve navigation button visibility
+
+### Event Management
+- [x] Add functionality to create new events
+- [x] Add event details including date, time, and location
+- [x] Implement JSON data storage
+- [x] Add functionality to view saved events
+- [ ] Add functionality to edit existing events
+- [ ] Add functionality to delete events
+
+### Budget Management
+- [x] Develop an event budget tracker
+- [x] Add event budget input and tracking
+- [ ] Improve budget input formatting to support commas (example: 1,500)
+
+### Task Management
+- [x] Add event task management features
+- [x] Test task creation and management
+
+### Scrolling and Usability
+- [x] Implement page scrolling and scrollbar functionality
+- [x] Fix Mac trackpad scrolling
+- [x] Add keyboard arrow scrolling
+- [x] Improve application navigation and usability
+
+### Testing and Improvements
+- [x] Test event creation and saving
+- [x] Test budget tracking
+- [x] Test task management
+- [ ] Test saving and retrieving event information after restarting the application
+- [ ] Continue fixing bugs and improving the interface
 
 ## Emerging Tasks
 - [ ] Add functionality to edit existing events
 - [ ] Add functionality to delete events
-- [ ] Improve application design and navigation
-- [ ] Test saving and retrieving event information
+- [ ] Improve budget tracking and expense organization
+- [ ] Improve input validation and error handling
+- [ ] Continue testing application functionality
 
 ## Future Improvements
 - [ ] Add calendar functionality
-- [ ] Improve budget tracking and expense organization
+- [ ] Improve dashboard event summaries
+- [ ] Add more detailed budget reports
 - [ ] Prepare application demonstration
