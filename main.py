@@ -1399,11 +1399,14 @@ class EventWise:
                 cursor="hand2"
             ).pack(side="right", padx=10)
 
+
     def add_task(self):
 
         name = self.task_name.get().strip()
         due = self.task_due.get().strip()
         event = self.task_event.get().strip()
+
+        # CHECK TASK DESCRIPTION
 
         if not name:
             messagebox.showwarning(
@@ -1412,9 +1415,25 @@ class EventWise:
             )
             return
 
+        # VALIDATE TASK DUE DATE
+
+        if due:
+            try:
+                datetime.strptime(due, "%m/%d/%Y")
+
+            except ValueError:
+                messagebox.showwarning(
+                    "Invalid Due Date",
+                    "Please enter a valid date in MM/DD/YYYY format.\n\n"
+                    "Example: 06/15/2027"
+                )
+                return
+
+        # SAVE TASK
+
         self.tasks.append({
             "name": name,
-            "due": due,
+            "due": due or "No due date",
             "event": event or "General",
             "completed": False
         })
@@ -1427,6 +1446,7 @@ class EventWise:
         )
 
         self.show_page("Tasks")
+
 
     def toggle_task(self, task, variable):
 

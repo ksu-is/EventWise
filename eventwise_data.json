@@ -19,7 +19,20 @@
             "description": "A summer birthday celebration with food, drinks, pool games, and decorations."
         }
     ],
-    "tasks": [],
+    "tasks": [
+        {
+            "name": "Order decorations",
+            "due": "06/15/2027",
+            "event": "General",
+            "completed": false
+        },
+        {
+            "name": "Book catering",
+            "due": "06/20/2027",
+            "event": "General",
+            "completed": false
+        }
+    ],
     "expenses": [
         {
             "name": "Catering",
