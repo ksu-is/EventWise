@@ -2,66 +2,196 @@
 import tkinter as tk
 from tkinter import ttk
 
+# =====================================
+# EVENTWISE - EVENT MANAGEMENT APP
+# =====================================
 
-# Create the main EventWise application window
+# Main application window
 root = tk.Tk()
 root.title("EventWise - Event Management")
-root.geometry("800x550")
-root.resizable(True, True)
-
-# Set the application background
+root.geometry("1000x650")
+root.minsize(850, 550)
 root.configure(bg="#F5F3FA")
 
-# Create the main heading
-title_label = tk.Label(
-    root,
+# Application colors
+PURPLE = "#594477"
+DARK_PURPLE = "#48335F"
+HOVER_PURPLE = "#806A99"
+LIGHT_PURPLE = "#EAE4F2"
+BACKGROUND = "#F5F3FA"
+WHITE = "#FFFFFF"
+GRAY = "#777777"
+
+# =====================================
+# SIDEBAR
+# =====================================
+
+sidebar = tk.Frame(root, bg=PURPLE, width=225)
+sidebar.pack(side="left", fill="y")
+sidebar.pack_propagate(False)
+
+# Application title
+logo = tk.Label(
+    sidebar,
+    text="EventWise",
+    font=("Arial", 24, "bold"),
+    bg=PURPLE,
+    fg=WHITE
+)
+logo.pack(pady=(35, 45))
+
+# Navigation buttons
+navigation = [
+    "Dashboard",
+    "My Events",
+    "Create Event",
+    "Budget Tracker",
+    "Tasks"
+]
+
+for item in navigation:
+
+    button = tk.Label(
+        sidebar,
+        text=item,
+        font=("Arial", 12, "bold"),
+        bg=DARK_PURPLE,
+        fg=WHITE,
+        anchor="w",
+        padx=22,
+        pady=16,
+        cursor="hand2"
+    )
+
+    button.pack(fill="x", padx=12, pady=6)
+
+    # Change button color when hovering
+    button.bind(
+        "<Enter>",
+        lambda event, b=button: b.config(bg=HOVER_PURPLE)
+    )
+
+    button.bind(
+        "<Leave>",
+        lambda event, b=button: b.config(bg=DARK_PURPLE)
+    )
+
+# =====================================
+# MAIN DASHBOARD AREA
+# =====================================
+
+main_area = tk.Frame(root, bg=BACKGROUND)
+main_area.pack(side="right", fill="both", expand=True)
+
+# Welcome heading
+heading = tk.Label(
+    main_area,
     text="Welcome to EventWise!",
-    font=("Arial", 26, "bold"),
-    bg="#F5F3FA",
-    fg="#594477"
+    font=("Arial", 25, "bold"),
+    bg=BACKGROUND,
+    fg=PURPLE
 )
-title_label.pack(pady=(50, 10))
+heading.pack(anchor="w", padx=35, pady=(40, 5))
 
-# Add a short description
-description_label = tk.Label(
-    root,
-    text="Your personal event planning and management tool.",
-    font=("Arial", 12),
-    bg="#F5F3FA",
-    fg="#555555"
-)
-description_label.pack(pady=10)
-
-# Create a welcome message
-welcome_label = tk.Label(
-    root,
-    text="Plan events, organize tasks, and keep track of your budget.",
+# Description
+subtitle = tk.Label(
+    main_area,
+    text="Plan your events, manage your budget, and stay organized.",
     font=("Arial", 11),
-    bg="#F5F3FA",
-    fg="#555555"
+    bg=BACKGROUND,
+    fg=GRAY
 )
-welcome_label.pack(pady=20)
+subtitle.pack(anchor="w", padx=35, pady=(0, 30))
 
-# Add a button to get started
-def get_started():
-    message_label.config(text="Your event planning journey starts here!")
+# =====================================
+# OVERVIEW SECTION
+# =====================================
 
-start_button = ttk.Button(
-    root,
-    text="Get Started",
-    command=get_started
+overview_title = tk.Label(
+    main_area,
+    text="Your Overview",
+    font=("Arial", 17, "bold"),
+    bg=BACKGROUND,
+    fg=PURPLE
 )
-start_button.pack(pady=15)
+overview_title.pack(anchor="w", padx=35, pady=10)
 
-# Display messages when the button is clicked
-message_label = tk.Label(
-    root,
-    text="",
-    font=("Arial", 11, "bold"),
-    bg="#F5F3FA",
-    fg="#594477"
+# Overview cards container
+cards_frame = tk.Frame(main_area, bg=BACKGROUND)
+cards_frame.pack(fill="x", padx=25, pady=10)
+
+# Information displayed on dashboard cards
+card_data = [
+    ("Upcoming Events", "0"),
+    ("Total Budget", "$0.00"),
+    ("Tasks to Complete", "0")
+]
+
+for title, value in card_data:
+
+    card = tk.Frame(
+        cards_frame,
+        bg=WHITE,
+        padx=20,
+        pady=25,
+        highlightbackground=LIGHT_PURPLE,
+        highlightthickness=1
+    )
+
+    card.pack(
+        side="left",
+        fill="both",
+        expand=True,
+        padx=8
+    )
+
+    tk.Label(
+        card,
+        text=title,
+        font=("Arial", 11),
+        bg=WHITE,
+        fg=GRAY
+    ).pack()
+
+    tk.Label(
+        card,
+        text=value,
+        font=("Arial", 23, "bold"),
+        bg=WHITE,
+        fg=PURPLE
+    ).pack(pady=10)
+
+# =====================================
+# UPCOMING EVENTS SECTION
+# =====================================
+
+events_title = tk.Label(
+    main_area,
+    text="Upcoming Events",
+    font=("Arial", 17, "bold"),
+    bg=BACKGROUND,
+    fg=PURPLE
 )
-message_label.pack(pady=10)
+events_title.pack(anchor="w", padx=35, pady=(30, 10))
 
-# Run the application
+events_box = tk.Frame(
+    main_area,
+    bg=WHITE,
+    padx=20,
+    pady=25
+)
+events_box.pack(fill="x", padx=35)
+
+tk.Label(
+    events_box,
+    text="No events have been added yet.",
+    font=("Arial", 11),
+    bg=WHITE,
+    fg=GRAY
+).pack(anchor="w")
+
+# =====================================
+# RUN APPLICATION
+# =====================================
+
 root.mainloop()
