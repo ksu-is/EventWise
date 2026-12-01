@@ -8,6 +8,15 @@
             "type": "Birthday Party",
             "budget": 1500.0,
             "description": "A pastel garden-themed birthday brunch with catered food, floral decorations, music, and outdoor seating."
+        },
+        {
+            "id": "20261130230510723256",
+            "name": "Summer Poolside Birthday Bash",
+            "date": "June 20, 2027",
+            "location": "Private Pool Club",
+            "type": "Birthday Party",
+            "budget": 1500.0,
+            "description": "A summer birthday celebration with food, drinks, pool games, and decorations."
         }
     ],
     "tasks": [],

@@ -81,6 +81,13 @@ class EventWise:
         with open(DATA_FILE, "w") as file:
             json.dump(data, file, indent=4)
 
+    def parse_money(self, value):
+        cleaned_value = value.strip()
+        cleaned_value = cleaned_value.replace("$", "")
+        cleaned_value = cleaned_value.replace(",", "")
+
+        return float(cleaned_value)
+
     # ======================================================
     # MAIN LAYOUT
     # ======================================================
@@ -848,8 +855,7 @@ class EventWise:
             return
 
         try:
-            budget_value = float(budget) if budget else 0
-
+            budget_value = self.parse_money(budget) if budget else 0
             if budget_value < 0:
                 raise ValueError
 
@@ -1219,8 +1225,7 @@ class EventWise:
             return
 
         try:
-            amount_value = float(amount)
-
+            amount_value = self.parse_money(amount)
             if amount_value <= 0:
                 raise ValueError
 
