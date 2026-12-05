@@ -16,6 +16,12 @@
             "due": "06/15/2027",
             "event": "General",
             "completed": true
+        },
+        {
+            "name": "Order cake",
+            "due": "12/23/2029",
+            "event": "General",
+            "completed": false
         }
     ],
     "expenses": [

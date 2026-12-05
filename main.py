@@ -1516,7 +1516,57 @@ class EventWise:
             task_card,
             "Your To-Do List ♡"
         )
+        # Task completion progress
+        total_tasks = len(self.tasks)
 
+        completed_tasks = sum(
+            1 for task in self.tasks
+            if task.get("completed", False)
+        )
+
+        progress = (
+            completed_tasks / total_tasks
+            if total_tasks > 0 else 0
+        )
+
+        progress_frame = tk.Frame(
+            task_card,
+            bg=WHITE
+        )
+
+        progress_frame.pack(
+            fill="x",
+            padx=20,
+            pady=(5, 15)
+        )
+
+        tk.Label(
+            progress_frame,
+            text=f"{completed_tasks} of {total_tasks} tasks completed ({int(progress * 100)}%)",
+            bg=WHITE,
+            fg=TEXT,
+            font=(FONT_BODY, 9, "bold")
+        ).pack(anchor="w", pady=(0, 8))
+
+        progress_bar = tk.Canvas(
+            progress_frame,
+            height=14,
+            bg="#F0EAF7",
+            highlightthickness=0
+        )
+
+        progress_bar.pack(fill="x")
+
+        progress_bar.update_idletasks()
+
+        progress_bar.create_rectangle(
+            0,
+            0,
+            progress_bar.winfo_width() * progress,
+            14,
+            fill=PINK,
+            outline=""
+        )
         if not self.tasks:
 
             tk.Label(
