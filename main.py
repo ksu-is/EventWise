@@ -1340,18 +1340,19 @@ class EventWise:
             outline=""
         )
 
+       
         # ADD EXPENSE
 
-        add_card = self.card(self.page_container)
-        add_card.pack(fill="x", pady=(0, 18))
+        form_card = self.card(self.page_container)
+        form_card.pack(fill="x", pady=(0, 18))
 
         self.section_title(
-            add_card,
-            "Add an Expense ♡"
+            form_card,
+            "Add New Expense ✨"
         )
 
         form = tk.Frame(
-            add_card,
+            form_card,
             bg=WHITE
         )
 
@@ -1375,40 +1376,71 @@ class EventWise:
             form,
             "RELATED EVENT"
         )
-
         self.button(
             form,
             "+ ADD EXPENSE",
             self.add_expense,
-            PURPLE
+            PINK
         ).pack(anchor="w", pady=15)
-
+       
+        
         # EXPENSE HISTORY
 
         history = self.card(self.page_container)
-        history.pack(fill="both", expand=True)
+        history.pack(fill="both", expand=True, pady=(0, 20))
 
         self.section_title(
             history,
-            "Expense History"
+            "Expense History ♡"
         )
 
         if self.expenses:
 
             for expense in reversed(self.expenses):
 
+                row = tk.Frame(history, bg=WHITE)
+                row.pack(fill="x", padx=15, pady=6)
+
+                paid_var = tk.BooleanVar(
+                    value=expense.get("paid", False)
+                )
+
+                tk.Checkbutton(
+                    row,
+                    text="Paid",
+                    variable=paid_var,
+                    command=lambda e=expense, v=paid_var:
+                        self.toggle_expense_paid(e, v.get()),
+                    bg=WHITE,
+                    fg=PURPLE,
+                    activebackground=WHITE,
+                    font=(FONT_BODY, 9)
+                ).pack(side="left", padx=5)
+
                 tk.Label(
-                    history,
+                    row,
                     text=(
-                        f"♡  {expense.get('name')}     "
-                        f"{expense.get('event', 'General')}     "
+                        f"{expense.get('name', 'Expense')} | "
+                        f"{expense.get('event', 'General')} | "
                         f"${float(expense.get('amount', 0)):,.2f}"
                     ),
                     bg=WHITE,
                     fg=TEXT,
                     font=(FONT_BODY, 9),
                     anchor="w"
-                ).pack(fill="x", padx=20, pady=7)
+                ).pack(side="left", fill="x", expand=True)
+
+                tk.Button(
+                    row,
+                    text="Delete",
+                    command=lambda e=expense:
+                        self.delete_expense(e),
+                    bg=PINK,
+                    fg=WHITE,
+                    relief="flat",
+                    font=(FONT_BODY, 8, "bold"),
+                    padx=10
+                ).pack(side="right", padx=5)
 
         else:
 
@@ -1420,46 +1452,9 @@ class EventWise:
                 font=(FONT_BODY, 9)
             ).pack(anchor="w", padx=20, pady=10)
 
-    def add_expense(self):
+       
 
-        name = self.expense_name.get().strip()
-        amount = self.expense_amount.get().strip()
-        event = self.expense_event.get().strip()
-
-        if not name or not amount:
-            messagebox.showwarning(
-                "Missing Information",
-                "Please enter an expense description and amount."
-            )
-            return
-
-        try:
-            amount_value = self.parse_money(amount)
-            if amount_value <= 0:
-                raise ValueError
-
-        except ValueError:
-            messagebox.showwarning(
-                "Invalid Amount",
-                "Enter a valid amount greater than zero."
-            )
-            return
-
-        self.expenses.append({
-            "name": name,
-            "amount": amount_value,
-            "event": event or "General"
-        })
-
-        self.save_data()
-
-        messagebox.showinfo(
-            "Expense Added!",
-            "Your expense has been saved."
-        )
-
-        self.show_page("Budget Tracker")
-
+    
     # ======================================================
     # TASK MANAGER
     # ======================================================
@@ -1489,6 +1484,8 @@ class EventWise:
             padx=20,
             pady=(0, 20)
         )
+
+
 
         self.task_name = self.field(
             form,
@@ -1593,6 +1590,68 @@ class EventWise:
                 pady=6,
                 cursor="hand2"
             ).pack(side="right", padx=10)
+        
+    def add_expense(self):
+
+        name = self.expense_name.get().strip()
+        amount = self.expense_amount.get().strip().replace(",", "")
+        event = self.expense_event.get().strip()
+
+        if not name or not amount:
+            messagebox.showwarning(
+                "Missing Information",
+                "Please enter an expense description and amount."
+            )
+            return
+
+        try:
+            amount = float(amount)
+
+            if amount <= 0:
+                raise ValueError
+
+        except ValueError:
+            messagebox.showwarning(
+                "Invalid Amount",
+                "Please enter a valid amount greater than zero."
+            )
+            return
+
+        expense = {
+            "name": name,
+            "amount": amount,
+            "event": event if event else "General",
+            "paid": False
+        }
+
+        self.expenses.append(expense)
+        self.save_data()
+
+        messagebox.showinfo(
+            "Expense Added!",
+            "Your expense was successfully saved."
+        )
+
+        self.show_budget()
+
+   
+    def delete_expense(self, expense):
+
+        confirm = messagebox.askyesno(
+            "Delete Expense?",
+            f"Are you sure you want to delete '{expense.get('name', 'this expense')}'?"
+        )
+
+        if not confirm:
+            return
+
+        if expense in self.expenses:
+            self.expenses.remove(expense)
+
+        self.save_data()
+
+        self.clear_page()
+        self.show_budget()
 
 
     def add_task(self):
