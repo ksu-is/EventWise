@@ -1008,7 +1008,18 @@ class EventWise:
                 fg=GRAY,
                 font=(FONT_BODY, 8)
             ).pack(anchor="w")
-
+            tk.Button(
+                event_card,
+                text="EDIT",
+                command=lambda e=event: self.edit_event(e),
+                bg="#E8DDF8",
+                fg=PURPLE,
+                relief="flat",
+                font=(FONT_BODY, 8, "bold"),
+                padx=12,
+                pady=8,
+                cursor="hand2"
+            ).pack(side="right", padx=5, pady=18)
             tk.Button(
                 event_card,
                 text="DELETE",
@@ -1021,6 +1032,157 @@ class EventWise:
                 pady=8,
                 cursor="hand2"
             ).pack(side="right", padx=18, pady=18)
+
+    def edit_event(self, event):
+
+        edit_window = tk.Toplevel(self.root)
+        edit_window.title("Edit Event ♡")
+        edit_window.geometry("520x760")
+        edit_window.configure(bg=BG)
+        edit_window.transient(self.root)
+        edit_window.grab_set()
+
+        tk.Label(
+            edit_window,
+            text="Edit Your Event ✨",
+            bg=BG,
+            fg=PURPLE,
+            font=(FONT_HEADING, 24, "bold")
+        ).pack(pady=(20, 5))
+
+        tk.Label(
+            edit_window,
+            text="Update your event details below.",
+            bg=BG,
+            fg=GRAY,
+            font=(FONT_BODY, 10)
+        ).pack(pady=(0, 15))
+
+        form = tk.Frame(edit_window, bg=WHITE)
+        form.pack(fill="both", expand=True, padx=25, pady=10)
+
+        def create_edit_field(label, value):
+
+            tk.Label(
+                form,
+                text=label,
+                bg=WHITE,
+                fg=TEXT,
+                font=(FONT_BODY, 9, "bold")
+            ).pack(anchor="w", pady=(10, 5))
+
+            entry = tk.Entry(
+                form,
+                font=(FONT_BODY, 10),
+                bg="#FAF8FD",
+                fg=TEXT,
+                relief="flat",
+                highlightthickness=1,
+                highlightbackground="#E8DFF2",
+                highlightcolor=PURPLE
+            )
+
+            entry.pack(fill="x", ipady=9)
+            entry.insert(0, str(value))
+
+            return entry
+
+        name_entry = create_edit_field(
+            "EVENT NAME",
+            event.get("name", "")
+        )
+
+        date_entry = create_edit_field(
+            "EVENT DATE (MM/DD/YYYY)",
+            event.get("date", "")
+        )
+
+        location_entry = create_edit_field(
+            "LOCATION",
+            event.get("location", "")
+        )
+
+        type_entry = create_edit_field(
+            "EVENT TYPE",
+            event.get("type", "")
+        )
+
+        budget_entry = create_edit_field(
+            "ESTIMATED BUDGET ($)",
+            event.get("budget", 0)
+        )
+
+        description_entry = create_edit_field(
+            "DESCRIPTION",
+            event.get("description", "")
+        )
+
+        def save_changes():
+
+            name = name_entry.get().strip()
+            date = date_entry.get().strip()
+            location = location_entry.get().strip()
+            event_type = type_entry.get().strip()
+            budget = budget_entry.get().strip()
+            description = description_entry.get().strip()
+
+            if not name:
+                messagebox.showwarning(
+                    "Missing Information",
+                    "Please enter an event name.",
+                    parent=edit_window
+                )
+                return
+
+            try:
+                budget_value = (
+                    float(budget.replace(",", "").replace("$", ""))
+                    if budget else 0
+                )
+
+                if budget_value < 0:
+                    raise ValueError
+
+            except ValueError:
+                messagebox.showwarning(
+                    "Invalid Budget",
+                    "Please enter a valid budget.",
+                    parent=edit_window
+                )
+                return
+
+            event["name"] = name
+            event["date"] = date
+            event["location"] = location
+            event["type"] = event_type
+            event["budget"] = budget_value
+            event["description"] = description
+
+            self.save_data()
+
+            edit_window.destroy()
+
+            messagebox.showinfo(
+                "Event Updated! ♡",
+                f"{name} has been updated."
+            )
+
+            self.show_page("My Events")
+
+        tk.Button(
+            form,
+            text="♡  SAVE CHANGES  ♡",
+            command=save_changes,
+            bg=PINK_DARK,
+            fg=WHITE,
+            activebackground=PURPLE,
+            activeforeground=WHITE,
+            font=(FONT_BODY, 10, "bold"),
+            relief="flat",
+            padx=15,
+            pady=12,
+            cursor="hand2"
+        ).pack(anchor="w", pady=22)
 
     def delete_event(self, event):
 

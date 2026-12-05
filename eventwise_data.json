@@ -17,6 +17,15 @@
             "type": "Birthday Party",
             "budget": 1500.0,
             "description": "A summer birthday celebration with food, drinks, pool games, and decorations."
+        },
+        {
+            "id": "20261204210807801389",
+            "name": "Winter Wonderland Dinner Party",
+            "date": "",
+            "location": "",
+            "type": "",
+            "budget": 1500.0,
+            "description": ""
         }
     ],
     "tasks": [
