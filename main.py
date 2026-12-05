@@ -898,6 +898,7 @@ class EventWise:
             f"{name} has been added to your events!"
         )
 
+        self.show_events()
         self.show_page("My Events")
 
     # ======================================================
@@ -1184,17 +1185,49 @@ class EventWise:
             cursor="hand2"
         ).pack(anchor="w", pady=22)
 
+        
+    
     def delete_event(self, event):
 
         confirm = messagebox.askyesno(
-            "Delete Event",
-            f"Delete {event.get('name')}?"
+            "Delete Event?",
+            f"Are you sure you want to delete '{event.get('name', 'this event')}'?\n\n"
+            "Any expenses connected to this event will also be deleted."
         )
 
-        if confirm:
-            self.events.remove(event)
-            self.save_data()
-            self.show_page("My Events")
+        if not confirm:
+            return
+
+        # Get the event's unique ID
+        event_id = event.get("id")
+
+        # Remove the selected event
+        self.events = [
+            saved_event
+            for saved_event in self.events
+            if saved_event.get("id") != event_id
+        ]
+
+        # Remove expenses connected to this event
+        self.expenses = [
+            expense
+            for expense in self.expenses
+            if expense.get("event") != event.get("name")
+            and expense.get("event_id") != event_id
+        ]
+
+        # Save updated data
+        self.save_data()
+
+        # Refresh the events page
+        self.show_page("My Events")
+
+        messagebox.showinfo(
+            "Event Deleted! ♡",
+            f"{event.get('name', 'Your event')} was successfully deleted."
+        )
+
+
 
     # ======================================================
     # BUDGET TRACKER
