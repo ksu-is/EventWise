@@ -8,6 +8,15 @@
             "type": "Birthday Party",
             "budget": 1500.0,
             "description": "A pastel garden-themed birthday brunch with catered food, floral decorations, music, and outdoor seating."
+        },
+        {
+            "id": "20261209213435371638",
+            "name": "Test event Lapri's Birthday",
+            "date": "02/19/2005",
+            "location": "apartment",
+            "type": "Birthday",
+            "budget": 500.0,
+            "description": ""
         }
     ],
     "tasks": [
@@ -38,11 +47,6 @@
         {
             "name": "Flowers",
             "amount": 125.0,
-            "event": "Birthday Party"
-        },
-        {
-            "name": "Cake",
-            "amount": 100.0,
             "event": "Birthday Party"
         }
     ]
