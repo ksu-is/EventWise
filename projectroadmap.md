@@ -1,10 +1,4 @@
-
 # EventWise Project Roadmap
-
-## Project Overview
-EventWise is a Python-based event management application designed to help users organize events, manage budgets, track expenses, and keep track of event-planning tasks. The application uses Python, Tkinter, and JSON data storage with a colorful pastel-themed interface.
-
----
 
 ## Sprint 1 - Project Planning
 
@@ -12,7 +6,8 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Get project concept approved
 - [x] Create GitHub repository in KSU-IS organization
 - [x] Clone repository to local computer
-- [ ] Complete project research and evaluate existing applications
+- [x] Establish project goals and application features
+- [x] Organize initial project roadmap
 
 ---
 
@@ -23,6 +18,7 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Set up initial Tkinter application window
 - [x] Test that the application launches successfully
 - [x] Create and organize project roadmap
+- [x] Implement JSON data storage
 
 ### Dashboard and Interface
 - [x] Design the main application dashboard
@@ -31,20 +27,22 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Add five main navigation tabs
 - [x] Improve navigation button visibility
 - [x] Improve application layout and visual design
+- [x] Create consistent styling throughout the application
 
 ### Event Management
 - [x] Add functionality to create new events
 - [x] Add event details including date, time, and location
-- [x] Implement JSON data storage
 - [x] Add functionality to view saved events
 - [x] Add functionality to edit existing events
 - [x] Test editing event details and saving changes
+- [x] Implement event date validation
 
 ### Budget Management
 - [x] Develop an event budget tracker
 - [x] Add event budget input and tracking
 - [x] Allow budget inputs with commas and dollar signs
-- [x] Test budget calculations and expense tracking
+- [x] Implement budget calculations and expense tracking
+- [x] Test budget calculations
 
 ### Task Management
 - [x] Add event task management features
@@ -63,9 +61,8 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Test event creation and saving
 - [x] Test budget tracking
 - [x] Test task management
-- [x] Add event date validation
-- [x] Prevent invalid event dates from being saved
-- [ ] Test saving and retrieving event information after restarting the application
+- [x] Test event date validation
+- [x] Improve application functionality and usability
 
 ---
 
@@ -75,6 +72,7 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Add event deletion functionality
 - [x] Add a confirmation message before deleting events
 - [x] Remove associated expenses when an event is deleted
+- [x] Improve event management functionality
 
 ### Budget Management
 - [x] Improve budget tracker functionality
@@ -82,43 +80,31 @@ EventWise is a Python-based event management application designed to help users 
 - [x] Connect expenses to their related events
 - [x] Display expense history
 - [x] Improve expense organization and budget tracking
+- [x] Add expense deletion functionality
+- [x] Update budget totals when expenses are added or deleted
+- [x] Track total budget, total spending, and remaining budget
 
 ### Task Management
 - [x] Improve task management functionality
 - [x] Add checkboxes to mark tasks as completed
 - [x] Save task completion status
 - [x] Add a visual task completion progress bar
-- [x] Update progress automatically when tasks are checked or unchecked
-- [x] Display the number and percentage of completed tasks
+- [x] Update progress automatically when
 
-### Testing and Documentation
-- [x] Test event creation and deletion
-- [x] Test budget tracking and expense entry
-- [x] Test expense history
-- [x] Test task creation and deletion
-- [x] Test task completion functionality
-- [x] Test task completion progress bar
-- [x] Test application navigation and scrolling
-- [x] Create testing.md to document Sprint 3 tests
-- [x] Update projectroadmap.md with completed Sprint 3 features
+Future Improvements
 
----
+The following features could be considered for future versions of EventWise:
 
-## Emerging Tasks
+Add calendar functionality
 
-- [ ] Complete additional testing of application functionality
-- [ ] Test saving and retrieving information after restarting the application
-- [ ] Improve input validation and error handling
-- [ ] Continue identifying and fixing bugs
-- [ ] Improve overall application usability
+Improve dashboard event summaries
 
----
+Add more detailed budget reports
 
-## Future Improvements
+Improve expense categorization
 
-- [ ] Add calendar functionality
-- [ ] Improve dashboard event summaries
-- [ ] Add more detailed budget reports
-- [ ] Improve expense categorization
-- [ ] Add additional task organization features
-- [ ] Prepare application demonstration
+Add additional task organization features
+
+Add notifications and event reminders
+
+Expand application customization options
